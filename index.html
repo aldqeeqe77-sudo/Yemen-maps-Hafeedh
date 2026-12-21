@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="theme-color" content="#08111f">
+  <title>YEMEN MAPS HAFEEDH - خرائط ومدنية</title>
+  <link rel="stylesheet" href="./assets/css/tokens.css">
+  <link rel="stylesheet" href="./assets/css/layout.css">
+  <link rel="stylesheet" href="./assets/css/components.css">
+  <link rel="stylesheet" href="./vendor/leaflet.css">
+</head>
+<body>
+  <div id="map"></div>
+
+  <header class="topbar">
+    <div class="brand">YEMEN MAPS</div>
+    <nav class="toolbar" aria-label="أدوات الخرائط">
+      <button class="tool primary" id="locateBtn">موقعي GPS</button>
+      <button class="tool" id="addWaypointBtn">نقطة طريق</button>
+      <button class="tool" id="trackBtn">تسجيل مسار</button>
+      <button class="tool" id="polygonBtn">رسم مضلع</button>
+      <button class="tool" id="circleBtn">رسم دائرة</button>
+      <button class="tool" id="measureBtn">قياس مسافة</button>
+      <button class="tool" id="importBtn">استيراد</button>
+      <button class="tool" id="offlineBtn">الأوفلاين</button>
+      <button class="tool" id="coordBtn">الإحداثيات</button>
+      <button class="tool" id="exportBtn">تصدير</button>
+      <button class="tool" id="settingsBtn">الإعدادات</button>
+      <button class="tool" id="themeBtn">السمة</button>
+    </nav>
+  </header>
+
+  <aside class="side" id="importPanel">
+    <div class="side-head"><strong>استيراد وعرض البيانات</strong><button class="close" data-close="importPanel">×</button></div>
+    <div class="content">
+      <div class="section">
+        <h3>ملفات مكانية</h3>
+        <input type="file" id="fileInput" accept=".kml,.kmz,.gpx,.geojson,.json,.xml,.aqx,.csv,.zip" multiple>
+        <small style="color:var(--muted)">KML/KMZ, GPX, GeoJSON, CSV وXML/AQX</small>
+      </div>
+      <div class="section">
+        <h3>إدراج نص مكاني</h3>
+        <textarea id="rawData" placeholder="الصق محتوى KML أو GeoJSON هنا"></textarea>
+        <div class="row"><button class="tool primary" id="parseRawBtn">عرض البيانات</button></div>
+      </div>
+      <div class="section"><h3>الطبقات المستوردة</h3><div class="list" id="importList"></div></div>
+    </div>
+  </aside>
+
+  <aside class="side" id="offlinePanel">
+    <div class="side-head"><strong>الخرائط والعمل دون اتصال</strong><button class="close" data-close="offlinePanel">×</button></div>
+    <div class="content">
+      <div class="section">
+        <h3>حالة التخزين</h3>
+        <div id="offlineStats">جاري فحص التخزين...</div>
+        <div class="row">
+          <button class="tool primary" id="cacheAreaBtn">حفظ المنطقة الحالية</button>
+          <button class="tool danger" id="clearCacheBtn">تفريغ الكاش</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <aside class="side" id="coordPanel">
+    <div class="side-head"><strong>الإحداثيات والبحث</strong><button class="close" data-close="coordPanel">×</button></div>
+    <div class="content">
+      <div class="section">
+        <h3>انتقال إلى إحداثي</h3>
+        <input id="coordInput" placeholder="15.3694, 44.1910">
+        <div class="row"><button class="tool primary" id="gotoCoordBtn">انتقال</button></div>
+      </div>
+      <div class="section">
+        <h3>بحث باسم المكان</h3>
+        <input id="searchInput" placeholder="صنعاء، اليمن">
+        <div class="row"><button class="tool" id="searchPlaceBtn">بحث</button></div>
+      </div>
+    </div>
+  </aside>
+
+  <aside class="side" id="exportPanel">
+    <div class="side-head"><strong>تصدير البيانات</strong><button class="close" data-close="exportPanel">×</button></div>
+    <div class="content">
+      <div class="section">
+        <h3>صيغ التصدير</h3>
+        <div class="row">
+          <button class="tool" id="exportKmlBtn">KML</button>
+          <button class="tool" id="exportGpxBtn">GPX</button>
+          <button class="tool" id="exportGeoBtn">GeoJSON</button>
+          <button class="tool" id="exportCsvBtn">CSV</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <aside class="side" id="settingsPanel">
+    <div class="side-head"><strong>الإعدادات</strong><button class="close" data-close="settingsPanel">×</button></div>
+    <div class="content">
+      <div class="section">
+        <h3>عرض الإحداثيات</h3>
+        <select id="coordFormat">
+          <option value="decimal">درجات عشرية</option>
+          <option value="dm">درجات ودقائق</option>
+          <option value="dms">درجات ودقائق وثواني</option>
+        </select>
+      </div>
+    </div>
+  </aside>
+
+  <div class="status" id="status"></div>
+  <div class="coord" id="coordDisplay">15.369400, 44.191000</div>
+  <div class="layers" id="layersBar">
+    <button class="tool active" data-layer="osm">عادي</button>
+    <button class="tool" data-layer="topo">طبوغرافي</button>
+    <button class="tool" data-layer="satellite">قمر صناعي</button>
+    <button class="tool" data-layer="carto">داكن</button>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script src="./vendor/leaflet.js"></script>
+  <script src="./vendor/jszip.min.js"></script>
+  <script src="./assets/js/config.js"></script>
+  <script src="./assets/js/auth.js"></script>
+  <script src="./assets/js/calc-tools.js"></script>
+  <script src="./assets/js/map-engine.js"></script>
+  <script src="./assets/js/gis-io.js"></script>
+  <script src="./assets/js/ui-controls.js"></script>
+  <script src="./assets/js/app.js"></script>
+</body>
+</html>

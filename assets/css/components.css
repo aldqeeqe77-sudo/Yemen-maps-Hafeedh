@@ -1,0 +1,36 @@
+button, input, select, textarea { font: 600 13px "Cairo", "Segoe UI", sans-serif; }
+.tool {
+  height: 38px; padding: 0 10px; border: 1px solid var(--line); border-radius: 9px;
+  color: var(--text); background: var(--panel-2); cursor: pointer; white-space: nowrap;
+}
+.tool:hover, .tool.active { border-color: var(--brand); background: color-mix(in srgb, var(--brand) 16%, var(--panel-2)); }
+.tool.primary { background: var(--brand); border-color: var(--brand); color: #06251b; font-weight: 800; }
+.tool.danger { color: #fff; border-color: var(--danger); background: color-mix(in srgb, var(--danger) 32%, var(--panel)); }
+.close {
+  width: 34px; height: 34px; border: 0; border-radius: 8px;
+  background: var(--panel-2); color: var(--text); cursor: pointer;
+}
+.content { padding: 12px; }
+.section {
+  padding: 10px; border: 1px solid var(--line); border-radius: 10px;
+  margin-bottom: 10px; background: color-mix(in srgb, var(--bg) 35%, transparent);
+}
+.section h3 { margin: 0 0 8px; font-size: 13px; color: var(--brand); }
+.row { display: flex; gap: 7px; align-items: center; margin: 7px 0; }
+.row > * { flex: 1; }
+input, select, textarea {
+  width: 100%; border: 1px solid var(--line); border-radius: 8px;
+  background: var(--bg); color: var(--text); padding: 9px;
+}
+textarea { min-height: 110px; resize: vertical; }
+.list { display: flex; flex-direction: column; gap: 6px; }
+.item {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  border: 1px solid var(--line); border-radius: 8px; padding: 8px; background: var(--panel);
+}
+.item small { display: block; color: var(--muted); }
+.mini {
+  min-height: 30px; border: 1px solid var(--line); border-radius: 7px;
+  background: var(--panel-2); color: var(--text); padding: 0 8px; cursor: pointer;
+}
+.leaflet-control-zoom a { font-family: Arial, sans-serif !important; }
